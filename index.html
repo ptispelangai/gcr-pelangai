@@ -220,15 +220,25 @@
         .footer-nota {
             margin-top: 35px;
             font-size: 8.5pt;
-            line-height: 1.3;
-            border-top: 1px solid #e2e8f0;
+            line-height: 1.4;
             padding-top: 8px;
         }
+        /* Garisan tebal rasmi di atas * mana yang berkenaan */
+        .footer-nota hr {
+            border: none;
+            border-top: 2px solid #000000;
+            margin: 15px 0 6px 0;
+            opacity: 1;
+        }
+        /* Nombor muka surat tepat di tengah-tengah bawah */
         .footer-page-num {
             position: absolute;
-            bottom: 20mm;
-            right: 20mm;
+            bottom: 15mm;
+            left: 50%;
+            transform: translateX(-50%);
             font-size: 10pt;
+            text-align: center;
+            font-family: "Times New Roman", Times, serif;
         }
 
 /* ==========================================
@@ -773,7 +783,8 @@ function kemaskiniPreview() {
                 <div class="footer-nota">
                     <div>Nota 1: Bagi pegawai yang tertakluk di bawah Sistem Saraan Baru (Perenggan 2, Lampiran D7, Pekeliling Perkhidmatan Bil. 9 Tahun 1991) atau Sistem Saraan Malaysia, baki cuti rehat tahun pertama yang tidak dihabiskan, luput pada akhir tahun ketiga.</div>
                     <div style="margin-top: 3px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
-                    <div style="margin-top: 3px;">* Mana yang berkenaan</div>
+                    <hr>
+<div style="margin-top: 3px;">* Mana yang berkenaan</div>
                 </div>
 
                 <div class="footer-page-num">2-1</div>
@@ -826,13 +837,15 @@ function kemaskiniPreview() {
                     </div>
                 </div>
 
-                <div class="footer-nota" style="margin-top: 45px;">
+               <div class="footer-nota" style="margin-top: 45px;">
                     <div>Nota 1: Bagi pegawai yang tertakluk di bawah Sistem Saraan Baru (Perenggan 2, Lampiran D7, Pekeliling Perkhidmatan Bil. 9 Tahun 1991) atau Sistem Saraan Malaysia, baki cuti rehat tahun pertama yang tidak dihabiskan, luput pada akhir tahun ketiga.</div>
                     <div style="margin-top: 3px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
+                    <hr>
                     <div style="margin-top: 3px;">* Mana yang berkenaan</div>
                 </div>
 
                 <div class="footer-page-num">2-1</div>
+
             `;
         } else if (formType === "3") {
             htmlContent = `
@@ -882,14 +895,17 @@ function kemaskiniPreview() {
                     </div>
                 </div>
 
-                <div class="footer-nota" style="margin-top: 40px;">
+               <div class="footer-nota" style="margin-top: 40px;">
                     <div>Nota 1: Bagi pegawai yang tertakluk di bawah Sistem Saraan Baru (Perenggan 2, Lampiran D7, Pekeliling Perkhidmatan Bil. 9 Tahun 1991) atau Sistem Saraan Malaysia, baki cuti rehat tahun pertama yang tidak dihabiskan luput pada akhir tahun ketiga.</div>
                     <div style="margin-top: 3px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
                     <div style="margin-top: 3px;">Nota 3: Pengumpulan cuti rehat bagi GCR hendaklah dihentikan setelah genap 180 hari.</div>
+                    <hr>
                     <div style="margin-top: 3px;">* mana yang berkenaan</div>
                 </div>
 
-                <div class="footer-page-num">1-1</div>
+                <div class="footer-page-num">1-1</div> 
+
+
             `;
         }
 
