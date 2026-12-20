@@ -414,7 +414,8 @@
 let senaraiGuru = [
     { Nama: "AHMAD FAIZAL BIN RAMLI", IC: "820120-11-5321", Kategori: "GURU", Layak: "15", Thn: "26", Baki: "15", GCR: "10", Bawa: "5", Selected: true }
 ];
-let logoDataUrl = "";
+
+let logoDataUrl = "logo.jpg"; // Membaca logo.jpg secara terus dari GitHub
 let tapisKategori = "GURU"; // Default awal
 
 // ==========================================
@@ -443,9 +444,9 @@ function bacaLogo(input) {
 }
 
 function padamLogo() {
-    if (confirm("Adakah anda ingin memadam logo sekolah yang tersimpan?")) {
+    if (confirm("Adakah anda ingin mengembalikan logo asal (logo.jpg)?")) {
         localStorage.removeItem("gcr_logo_sekolah");
-        logoDataUrl = "";
+        logoDataUrl = "logo.jpg"; // Kembali ke logo lalai GitHub
         document.getElementById("logoUpload").value = "";
         kemaskiniPreview();
     }
@@ -460,8 +461,9 @@ function simpanMaklumatKJ() {
 }
 
 function muatMaklumatTersimpan() {
+    // Jika ada logo tersimpan di komputer PT, guna logo itu. Jika tiada, auto-load logo.jpg dari GitHub
     const logoTersimpan = localStorage.getItem("gcr_logo_sekolah");
-    if (logoTersimpan) logoDataUrl = logoTersimpan;
+    logoDataUrl = logoTersimpan ? logoTersimpan : "logo.jpg";
 
     const namaTersimpan = localStorage.getItem("gcr_nama_kj");
     if (namaTersimpan) document.getElementById("namaKJ").value = namaTersimpan;
@@ -471,6 +473,7 @@ function muatMaklumatTersimpan() {
 
     autoTapisIkutBorang();
 }
+
 
 // ==========================================
 // 2. MUAT TURUN TEMPLATE EXCEL
