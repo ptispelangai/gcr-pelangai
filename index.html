@@ -255,6 +255,13 @@
     line-height: 1.5;
 }
 
+/* Khusus untuk baris nama supaya tidak meregang walau nama panjang */
+.form-row-nama {
+    margin-bottom: 12px;
+    text-align: left; /* Tukar kepada left supaya perkataan rapat semula jadi */
+    line-height: 1.6;
+}
+
         /* ==========================================
         GAYA CETAKAN (PRINTING) - PENYELESAIAN MUTLAK
         ========================================== */
@@ -798,10 +805,10 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT BAGI GCR
                 </div>
 
-                <div class="form-row">
+              <div class="form-row-nama">
                     Saya sahkan bahawa segala usaha telah dibuat oleh 
                     <div class="nama-wrapper">
-                        <span class="nama-field">${guru.Nama || '................................................'}</span>
+                        <span class="nama-field" style="min-width: 350px; font-size: 11pt; padding: 0 5px;">${guru.Nama || '................................................'}</span>
                         <div class="sub-label">(nama pegawai)</div>
                     </div>
                 </div>
@@ -858,10 +865,10 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT KHAS BAGI GCR
                 </div>
 
-                <div class="form-row">
+                <div class="form-row-nama">
                     Saya sahkan bahawa segala usaha telah dibuat oleh 
                     <div class="nama-wrapper">
-                        <span class="nama-field">${guru.Nama || '................................................'}</span>
+                        <span class="nama-field" style="min-width: 350px; font-size: 11pt; padding: 0 5px;">${guru.Nama || '................................................'}</span>
                         <div class="sub-label">(nama pegawai)</div>
                     </div>
                 </div>
@@ -918,10 +925,10 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT KHAS BAGI GCR
                 </div>
 
-               <div class="form-row">
+               <div class="form-row-nama">
                     Saya sahkan bahawa segala usaha telah dibuat oleh 
                     <div class="nama-wrapper">
-                        <span class="nama-field">${guru.Nama || '................................................'}</span>
+                        <span class="nama-field" style="min-width: 350px; font-size: 11pt; padding: 0 5px;">${guru.Nama || '................................................'}</span>
                         <div class="sub-label">(nama pegawai)</div>
                     </div>
                 </div>
