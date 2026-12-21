@@ -139,7 +139,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             font-family: "Times New Roman", Times, serif;
             font-size: 11pt;
-            line-height: 1.4;
+            line-height: 1.45;
             color: #000000;
             position: relative;
         }
@@ -154,13 +154,33 @@
             margin-bottom: 12px;
             text-align: justify;
         }
+
+        /* Perenggan (a) & (b) guna 2 lajur supaya nombor & garis tidak bertindih */
+        .form-row-indented {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .form-row-indented .bullet-label {
+            flex: 0 0 24px;
+            white-space: nowrap;
+        }
+        .form-row-indented .bullet-body {
+            flex: 1 1 auto;
+            text-align: justify;
+            line-height: 1.5;
+        }
+
         .field-line {
             display: inline-block;
             border-bottom: 1px solid #000;
             font-weight: bold;
-            min-width: 150px;
+            min-width: 36px;
             text-align: center;
-            padding: 0 5px;
+            padding: 0 6px;
+            margin: 0 2px;
+            line-height: 1.15;
         }
 
         /* Baris khas nama: elak justify regangkan ayat kiri & kekalkan 1 baris kemas */
@@ -193,8 +213,7 @@
             padding: 0 6px 2px 6px;
             box-sizing: border-box;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow: visible;
         }
         .nama-wrapper .sub-label {
             font-size: 8.5pt;
@@ -427,9 +446,9 @@ function semakNilai(val) {
 
 function saizFontNama(nama) {
     const len = (nama || '').trim().length;
-    if (len > 44) return '8.5pt';
-    if (len > 36) return '9.5pt';
-    if (len > 30) return '10.2pt';
+    if (len > 44) return '9.5pt';
+    if (len > 36) return '10pt';
+    if (len > 30) return '10.5pt';
     return '11pt';
 }
 
@@ -779,19 +798,21 @@ function kemaskiniPreview() {
                     <span>:</span>
                 </div>
 
-                <div class="form-row" style="margin-top: 20px;">
-                    (a) Daripada cuti rehat tahunannya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:25px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehatnya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR, manakala sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Bawa)}</span> hari lagi adalah dibenarkan dibawa ke tahun hadapan;
+                <div class="form-row-indented" style="margin-top: 20px;">
+                    <span class="bullet-label">(a)</span>
+                    <span class="bullet-body">Daripada cuti rehat tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:30px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehatnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR, manakala sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Bawa)}</span> hari lagi adalah dibenarkan dibawa ke tahun hadapan;</span>
                 </div>
 
                 <div class="section-atau">ATAU</div>
 
-                <div class="form-row">
-                    (b) untuk mengambil kesemua cuti rehat tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR.
+                <div class="form-row-indented">
+                    <span class="bullet-label">(b)</span>
+                    <span class="bullet-body">untuk mengambil kesemua cuti rehat tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR.Beliau akan bersara / telah meninggal dunia dalam perkhidmatan pada* ...../...../20......</span>
                 </div>
 
-                <div class="form-row" style="margin-top: 15px;">
-                    Beliau akan bersara / telah meninggal dunia dalam perkhidmatan pada* ...../...../20......
-                </div>
+              
+                    
+              
 
                 ${signHTML}
 
@@ -822,14 +843,16 @@ function kemaskiniPreview() {
                     <span class="ic-line">${guru.IC || '................................'}</span>
                 </div>
 
-                <div class="form-row" style="margin-top: 20px;">
-                    (a) Daripada cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:25px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;
+                <div class="form-row-indented" style="margin-top: 20px;">
+                    <span class="bullet-label">(a)</span>
+                    <span class="bullet-body">Daripada cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:30px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;</span>
                 </div>
 
                 <div class="section-atau">ATAU</div>
 
-                <div class="form-row">
-                    (b) untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
+                <div class="form-row-indented">
+                    <span class="bullet-label">(b)</span>
+                    <span class="bullet-body">untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......</span>
                 </div>
 
                 ${signHTML}
@@ -861,14 +884,16 @@ function kemaskiniPreview() {
                     <span class="ic-line">${guru.IC || '................................'}</span>
                 </div>
 
-                <div class="form-row" style="margin-top: 20px;">
-                    (a) Untuk mengambil kesemua cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:25px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;
+                <div class="form-row-indented" style="margin-top: 20px;">
+                    <span class="bullet-label">(a)</span>
+                    <span class="bullet-body">Untuk mengambil kesemua cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:30px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;</span>
                 </div>
 
                 <div class="section-atau">ATAU*</div>
 
-                <div class="form-row">
-                    (b) Untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
+                <div class="form-row-indented">
+                    <span class="bullet-label">(b)</span>
+                    <span class="bullet-body">Untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......</span>
                 </div>
 
                 ${signHTML}
