@@ -168,6 +168,32 @@
             text-align: center;
             padding: 0 5px;
         }
+
+/* Wrapper untuk pastikan (nama pegawai) sentiasa di tengah-tengah nama guru */
+        .nama-wrapper {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: bottom;
+            margin-bottom: -15px; /* Mengimbangi margin baris */
+        }
+        .nama-wrapper .nama-field {
+            min-width: 320px;
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            font-weight: bold;
+            text-align: center;
+            padding: 0 5px;
+        }
+        .nama-wrapper .sub-label {
+            font-size: 8.5pt;
+            font-style: italic;
+            margin-top: 1px;
+            margin-bottom: 0;
+            text-align: center;
+            width: 100%;
+        }
+
         .nama-field {
             min-width: 320px;
             display: inline-block;
@@ -740,8 +766,11 @@ function kemaskiniPreview() {
                 </div>
 
                 <div class="form-row">
-                    Saya sahkan bahawa segala usaha telah dibuat oleh <span class="nama-field">${guru.Nama || '................................................'}</span>
-                    <div class="sub-label">(nama pegawai)</div>
+                    Saya sahkan bahawa segala usaha telah dibuat oleh 
+                    <div class="nama-wrapper">
+                        <span class="nama-field">${guru.Nama || '................................................'}</span>
+                        <div class="sub-label">(nama pegawai)</div>
+                    </div>
                 </div>
 
                 <div class="form-row">
@@ -801,8 +830,11 @@ function kemaskiniPreview() {
                 </div>
 
                 <div class="form-row">
-                    Saya sahkan bahawa segala usaha telah dibuat oleh <span class="nama-field">${guru.Nama || '................................................'}</span>
-                    <div class="sub-label">(nama pegawai)</div>
+                    Saya sahkan bahawa segala usaha telah dibuat oleh 
+                    <div class="nama-wrapper">
+                        <span class="nama-field">${guru.Nama || '................................................'}</span>
+                        <div class="sub-label">(nama pegawai)</div>
+                    </div>
                 </div>
 
                 <div class="form-row">
@@ -858,9 +890,12 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT KHAS BAGI GCR
                 </div>
 
-                <div class="form-row">
-                    Saya sahkan bahawa segala usaha telah dibuat oleh <span class="nama-field">${guru.Nama || '................................................'}</span>
-                    <div class="sub-label">(nama pegawai)</div>
+               <div class="form-row">
+                    Saya sahkan bahawa segala usaha telah dibuat oleh 
+                    <div class="nama-wrapper">
+                        <span class="nama-field">${guru.Nama || '................................................'}</span>
+                        <div class="sub-label">(nama pegawai)</div>
+                    </div>
                 </div>
 
                 <div class="form-row">
