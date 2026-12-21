@@ -246,22 +246,6 @@
             font-family: "Times New Roman", Times, serif;
         }
 
-/* Gaya untuk perenggan berinden rasmi pekeliling */
-.form-row-indented {
-    margin-bottom: 15px;
-    padding-left: 35px;
-    text-indent: -35px;
-    text-align: justify;
-    line-height: 1.5;
-}
-
-/* Khusus untuk baris nama supaya tidak meregang walau nama panjang */
-.form-row-nama {
-    margin-bottom: 12px;
-    text-align: left; /* Tukar kepada left supaya perkataan rapat semula jadi */
-    line-height: 1.6;
-}
-
         /* ==========================================
         GAYA CETAKAN (PRINTING) - PENYELESAIAN MUTLAK
         ========================================== */
@@ -805,10 +789,10 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT BAGI GCR
                 </div>
 
-              <div class="form-row-nama">
+                <div class="form-row">
                     Saya sahkan bahawa segala usaha telah dibuat oleh 
                     <div class="nama-wrapper">
-                        <span class="nama-field" style="min-width: 350px; font-size: 11pt; padding: 0 5px;">${guru.Nama || '................................................'}</span>
+                        <span class="nama-field">${guru.Nama || '................................................'}</span>
                         <div class="sub-label">(nama pegawai)</div>
                     </div>
                 </div>
@@ -817,14 +801,18 @@ function kemaskiniPreview() {
                     Nombor Kad Pengenalan <span class="ic-field">${guru.IC || '................................'}</span> :
                 </div>
 
-              <div class="form-row-indented" style="margin-top: 18px;">
-                    (a)&nbsp;&nbsp;&nbsp;Daripada cuti rehat tahunannya sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun &nbsp;<span class="field-line" style="min-width:55px; padding: 0 10px; text-align: center;">20${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehatnya sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR, manakala sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Bawa)}</span> hari lagi adalah dibenarkan dibawa ke tahun hadapan;
+               <div class="form-row" style="margin-top: 20px;">
+                    (a) Daripada cuti rehat tahunannya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:25px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehatnya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR, manakala sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Bawa)}</span> hari lagi adalah dibenarkan dibawa ke tahun hadapan;
                 </div>
 
                 <div class="section-atau">ATAU</div>
 
-                <div class="form-row-indented">
-                    (b)&nbsp;&nbsp;&nbsp;untuk mengambil kesemua cuti rehat tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
+                <div class="form-row">
+                    (b) untuk mengambil kesemua cuti rehat tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR.
+                </div>
+
+                <div class="form-row" style="margin-top: 15px;">
+                    Beliau akan bersara / telah meninggal dunia dalam perkhidmatan pada* ...../...../20......
                 </div>
 
                 <div class="sign-section" style="margin-top: 35px; line-height: 1.6;">
@@ -865,10 +853,10 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT KHAS BAGI GCR
                 </div>
 
-                <div class="form-row-nama">
+                <div class="form-row">
                     Saya sahkan bahawa segala usaha telah dibuat oleh 
                     <div class="nama-wrapper">
-                        <span class="nama-field" style="min-width: 350px; font-size: 11pt; padding: 0 5px;">${guru.Nama || '................................................'}</span>
+                        <span class="nama-field">${guru.Nama || '................................................'}</span>
                         <div class="sub-label">(nama pegawai)</div>
                     </div>
                 </div>
@@ -877,14 +865,14 @@ function kemaskiniPreview() {
                     Nombor Kad Pengenalan <span class="ic-field">${guru.IC || '................................'}</span>
                 </div>
 
-               <div class="form-row-indented" style="margin-top: 18px;">
-                    (a)&nbsp;&nbsp;&nbsp;Daripada cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun &nbsp;<span class="field-line" style="min-width:55px; padding: 0 10px; text-align: center;">20${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;
+               <div class="form-row" style="margin-top: 20px;">
+                    (a) Daripada cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:25px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;
                 </div>
 
                 <div class="section-atau">ATAU</div>
 
-                <div class="form-row-indented">
-                    (b)&nbsp;&nbsp;&nbsp;untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
+                <div class="form-row">
+                    (b) untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
                 </div>
 
                 <div class="sign-section" style="margin-top: 35px; line-height: 1.6;">
@@ -925,10 +913,10 @@ function kemaskiniPreview() {
                     UNTUK MENGUMPUL CUTI REHAT KHAS BAGI GCR
                 </div>
 
-               <div class="form-row-nama">
+               <div class="form-row">
                     Saya sahkan bahawa segala usaha telah dibuat oleh 
                     <div class="nama-wrapper">
-                        <span class="nama-field" style="min-width: 350px; font-size: 11pt; padding: 0 5px;">${guru.Nama || '................................................'}</span>
+                        <span class="nama-field">${guru.Nama || '................................................'}</span>
                         <div class="sub-label">(nama pegawai)</div>
                     </div>
                 </div>
@@ -937,14 +925,14 @@ function kemaskiniPreview() {
                     Nombor Kad Pengenalan <span class="ic-field">${guru.IC || '................................'}</span>
                 </div>
 
-           <div class="form-row-indented" style="margin-top: 18px;">
-                    (a)&nbsp;&nbsp;&nbsp;Untuk mengambil kesemua cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun &nbsp;<span class="field-line" style="min-width:55px; padding: 0 10px; text-align: center;">20${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:45px; padding: 0 10px; text-align: center;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;
+               <div class="form-row" style="margin-top: 20px;">
+                    (a) Untuk mengambil kesemua cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:25px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:35px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;
                 </div>
 
                 <div class="section-atau">ATAU*</div>
 
-                <div class="form-row-indented">
-                    (b)&nbsp;&nbsp;&nbsp;Untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
+                <div class="form-row">
+                    (b) Untuk mengambil kesemua cuti rehat khas tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan* pada ...../...../20......
                 </div>
 
                 <div class="sign-section" style="margin-top: 35px; line-height: 1.6;">
