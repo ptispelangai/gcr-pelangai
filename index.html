@@ -182,6 +182,17 @@
             margin: 0 2px;
             line-height: 1.15;
         }
+        /* Garis tahun rapat sedikit dengan "20" */
+        .year-line {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            font-weight: bold;
+            min-width: 24px;
+            text-align: center;
+            padding: 0 2px;
+            margin-left: 1px;
+            line-height: 1.15;
+        }
 
         /* Baris khas nama: elak justify regangkan ayat kiri & kekalkan 1 baris kemas */
         .form-row-nama {
@@ -248,19 +259,49 @@
             margin: 15px 0;
         }
         .sign-section {
-            margin-top: 40px;
-            line-height: 1.5;
+            margin-top: 68px; /* Ruang tandatangan Ketua Jabatan lebih selesa */
+            line-height: 1.6;
         }
+        .sign-meta-table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .sign-meta-table td {
+            padding: 3px 0;
+            vertical-align: bottom;
+        }
+        .sign-meta-label {
+            width: 95px;
+            white-space: nowrap;
+        }
+        .sign-meta-colon {
+            width: 14px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .sign-meta-value {
+            border-bottom: 1px dotted #000;
+            min-width: 260px;
+            padding: 0 6px;
+            font-weight: bold;
+        }
+        .sign-meta-blank {
+            min-width: 260px;
+            padding: 0 6px;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
         .footer-nota {
-            margin-top: 35px;
-            font-size: 8.5pt;
-            line-height: 1.4;
+            margin-top: 32px;
+            font-size: 9.5pt; /* Dibesarkan sedikit daripada 8.5pt */
+            line-height: 1.45;
             padding-top: 8px;
         }
         .footer-nota hr {
             border: none;
             border-top: 2px solid #000000;
-            margin: 15px 0 6px 0;
+            margin: 14px 0 6px 0;
             opacity: 1;
         }
         .footer-page-num {
@@ -731,8 +772,8 @@ function kemaskiniPreview() {
     container.innerHTML = '';
     const formType = document.getElementById('formType').value;
 
-    const kjNama = document.getElementById("namaKJ").value || "....................................";
-    const kjJawatan = document.getElementById("jawatanKJ").value || "....................................";
+    const kjNamaRaw = document.getElementById("namaKJ").value.trim();
+    const kjJawatanRaw = document.getElementById("jawatanKJ").value.trim();
     const tarikhBorang = dapatkanTarikh();
 
     const logoImgHTML = logoDataUrl ? `<img src="${logoDataUrl}" alt="Logo Rumah">` : '';
@@ -742,6 +783,18 @@ function kemaskiniPreview() {
         container.innerHTML = '<div style="text-align: center; padding: 40px; color: #64748b; font-size: 14px;">Tiada rekod yang ditandakan untuk pratonton. Sila tanda sekurang-kurangnya seorang guru.</div>';
         return;
     }
+
+    const kjNamaHTML = kjNamaRaw
+        ? `<td class="sign-meta-value">${kjNamaRaw}</td>`
+        : `<td class="sign-meta-blank">................................................</td>`;
+
+    const kjJawatanHTML = kjJawatanRaw
+        ? `<td class="sign-meta-value">${kjJawatanRaw}</td>`
+        : `<td class="sign-meta-blank">................................................</td>`;
+
+    const tarikhValueHTML = tarikhBorang
+        ? `<td class="sign-meta-value">${tarikhBorang}</td>`
+        : `<td class="sign-meta-blank">................................................</td>`;
 
     senaraiTerpilih.forEach((guru) => {
         const pageDiv = document.createElement('div');
@@ -758,22 +811,27 @@ function kemaskiniPreview() {
         `;
 
         const signHTML = `
-            <div class="sign-section" style="margin-top: 35px; line-height: 1.6;">
+            <div class="sign-section">
                 <div style="border-bottom: 1px dotted #000; width: 250px; margin-bottom: 3px;"></div>
-                <div style="font-size: 11pt; margin-bottom: 15px;">(Tandatangan Ketua Jabatan)</div>
+                <div style="font-size: 11pt; margin-bottom: 16px;">(Tandatangan Ketua Jabatan)</div>
 
-                <div style="margin-bottom: 6px;">
-                    Nama Penuh : <strong style="border-bottom: 1px dotted #000; min-width: 250px; display: inline-block;">${kjNama}</strong>
-                </div>
-                <div style="margin-bottom: 6px;">
-                    Jawatan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <strong style="border-bottom: 1px dotted #000; min-width: 250px; display: inline-block;">${kjJawatan}</strong>
-                </div>
-                <div style="margin-bottom: 6px;">
-                    Tarikh &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${tarikhBorang ?
-                        `<strong style="border-bottom: 1px dotted #000; min-width: 250px; display: inline-block;">${tarikhBorang}</strong>` :
-                        `<span style="letter-spacing: 1px; min-width: 250px; display: inline-block;">................................................</span>`
-                    }
-                </div>
+                <table class="sign-meta-table">
+                    <tr>
+                        <td class="sign-meta-label">Nama Penuh</td>
+                        <td class="sign-meta-colon">:</td>
+                        ${kjNamaHTML}
+                    </tr>
+                    <tr>
+                        <td class="sign-meta-label">Jawatan</td>
+                        <td class="sign-meta-colon">:</td>
+                        ${kjJawatanHTML}
+                    </tr>
+                    <tr>
+                        <td class="sign-meta-label">Tarikh</td>
+                        <td class="sign-meta-colon">:</td>
+                        ${tarikhValueHTML}
+                    </tr>
+                </table>
             </div>
         `;
 
@@ -800,27 +858,23 @@ function kemaskiniPreview() {
 
                 <div class="form-row-indented" style="margin-top: 20px;">
                     <span class="bullet-label">(a)</span>
-                    <span class="bullet-body">Daripada cuti rehat tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:30px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehatnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR, manakala sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Bawa)}</span> hari lagi adalah dibenarkan dibawa ke tahun hadapan;</span>
+                    <span class="bullet-body">Daripada cuti rehat tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="year-line">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehatnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> hari yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR, manakala sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Bawa)}</span> hari lagi adalah dibenarkan dibawa ke tahun hadapan;</span>
                 </div>
 
                 <div class="section-atau">ATAU</div>
 
                 <div class="form-row-indented">
                     <span class="bullet-label">(b)</span>
-                    <span class="bullet-body">untuk mengambil kesemua cuti rehat tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR.Beliau akan bersara / telah meninggal dunia dalam perkhidmatan pada* ...../...../20......</span>
+                    <span class="bullet-body">untuk mengambil kesemua cuti rehat tahunan yang layak sebanyak .......... hari sebelum akhir tahun 20....... . Oleh sebab tahun 20....... ialah tahun akhir perkhidmatan pegawai ini, maka sebanyak .......... hari adalah dibenarkan dikumpul bagi GCR. Beliau akan bersara / telah meninggal dunia dalam perkhidmatan pada* ...../...../20......</span>
                 </div>
-
-              
-                    
-              
 
                 ${signHTML}
 
                 <div class="footer-nota">
                     <div>Nota 1: Bagi pegawai yang tertakluk di bawah Sistem Saraan Baru (Perenggan 2, Lampiran D7, Pekeliling Perkhidmatan Bil. 9 Tahun 1991) atau Sistem Saraan Malaysia, baki cuti rehat tahun pertama yang tidak dihabiskan, luput pada akhir tahun ketiga.</div>
-                    <div style="margin-top: 3px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
+                    <div style="margin-top: 4px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
                     <hr>
-                    <div style="margin-top: 3px;">* Mana yang berkenaan</div>
+                    <div style="margin-top: 4px;">* Mana yang berkenaan</div>
                 </div>
 
                 <div class="footer-page-num">2-1</div>
@@ -845,7 +899,7 @@ function kemaskiniPreview() {
 
                 <div class="form-row-indented" style="margin-top: 20px;">
                     <span class="bullet-label">(a)</span>
-                    <span class="bullet-body">Daripada cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:30px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;</span>
+                    <span class="bullet-body">Daripada cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="year-line">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;</span>
                 </div>
 
                 <div class="section-atau">ATAU</div>
@@ -857,11 +911,11 @@ function kemaskiniPreview() {
 
                 ${signHTML}
 
-                <div class="footer-nota" style="margin-top: 45px;">
+                <div class="footer-nota" style="margin-top: 38px;">
                     <div>Nota 1: Bagi pegawai yang tertakluk di bawah Sistem Saraan Baru (Perenggan 2, Lampiran D7, Pekeliling Perkhidmatan Bil. 9 Tahun 1991) atau Sistem Saraan Malaysia, baki cuti rehat tahun pertama yang tidak dihabiskan, luput pada akhir tahun ketiga.</div>
-                    <div style="margin-top: 3px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
+                    <div style="margin-top: 4px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
                     <hr>
-                    <div style="margin-top: 3px;">* Mana yang berkenaan</div>
+                    <div style="margin-top: 4px;">* Mana yang berkenaan</div>
                 </div>
 
                 <div class="footer-page-num">2-1</div>
@@ -886,7 +940,7 @@ function kemaskiniPreview() {
 
                 <div class="form-row-indented" style="margin-top: 20px;">
                     <span class="bullet-label">(a)</span>
-                    <span class="bullet-body">Untuk mengambil kesemua cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="field-line" style="min-width:30px;">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;</span>
+                    <span class="bullet-body">Untuk mengambil kesemua cuti rehat khas tahunannya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Layak)}</span> hari sebelum akhir tahun 20<span class="year-line">${semakNilai(guru.Thn)}</span>. Daripada jumlah baki cuti rehat khasnya sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.Baki)}</span> yang tidak dapat dihabiskan demi kepentingan perkhidmatan, sebanyak <span class="field-line" style="min-width:36px;">${semakNilai(guru.GCR)}</span> hari adalah dibenarkan dikumpul bagi GCR;</span>
                 </div>
 
                 <div class="section-atau">ATAU*</div>
@@ -898,12 +952,12 @@ function kemaskiniPreview() {
 
                 ${signHTML}
 
-                <div class="footer-nota" style="margin-top: 40px;">
+                <div class="footer-nota" style="margin-top: 34px;">
                     <div>Nota 1: Bagi pegawai yang tertakluk di bawah Sistem Saraan Baru (Perenggan 2, Lampiran D7, Pekeliling Perkhidmatan Bil. 9 Tahun 1991) atau Sistem Saraan Malaysia, baki cuti rehat tahun pertama yang tidak dihabiskan luput pada akhir tahun ketiga.</div>
-                    <div style="margin-top: 3px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
-                    <div style="margin-top: 3px;">Nota 3: Pengumpulan cuti rehat bagi GCR hendaklah dihentikan setelah genap 180 hari.</div>
+                    <div style="margin-top: 4px;">Nota 2: Kebenaran ini perlu dimaklumkan kepada pegawai berkenaan.</div>
+                    <div style="margin-top: 4px;">Nota 3: Pengumpulan cuti rehat bagi GCR hendaklah dihentikan setelah genap 180 hari.</div>
                     <hr>
-                    <div style="margin-top: 3px;">* mana yang berkenaan</div>
+                    <div style="margin-top: 4px;">* mana yang berkenaan</div>
                 </div>
 
                 <div class="footer-page-num">1-1</div>
